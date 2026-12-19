@@ -1,41 +1,39 @@
+
 document.addEventListener("DOMContentLoaded", () => {
 
-    const loginOutForm = document.querySelector("[data-logout]");
+    const logoutLinks = document.querySelectorAll("[data-logout]");
 
-    if(!loginOutForm) return;
+    logoutLinks.forEach(link => {
 
-    loginOutForm.addEventListener("submit", async (event) => {
-        
-        event.preventDefault();
+        link.addEventListener("click", async (event) => {
 
-        const confirmLogout = confirm("Are you sure you want to log out?");
+            event.preventDefault();
 
-        if(!confirmLogout) return;
+            const confirmLogout = confirm("Are you sure you want to log out?");
 
-        try {
+            if (!confirmLogout) return;
 
-            await authRequest("/logout",{
-                method: "POST"
-            });
+            try {
 
-            alert("You have been logged out successfully.");
-            
-        } catch (error) {
+                await authRequest("/logout", {
+                    method: "POST"
+                });
 
-            console.error("Logout request failed:", error.message);
-            
-        } finally {
+            } catch (error) {
 
-            clearSession();
+                console.error("Logout request failed:", error.message);
 
-            sessionStorage.setItem("taskFlow_loggedOut", "true");
+            } finally {
 
-            window.location.href = "logout.html";
+                clearSession();
 
-        }
+                sessionStorage.setItem("taskFlow_loggedOut", "true");
 
-        
-      
+                window.location.replace("logout.html");
+
+            }
+
+        });
 
     });
 

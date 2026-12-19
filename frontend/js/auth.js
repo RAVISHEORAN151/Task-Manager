@@ -84,3 +84,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+function checkAuthentication() {
+
+    const protectedPages = [
+        "index.html",
+        "settings.html",
+        "profile.html",
+        "help.html"
+    ];
+
+    const currentPage = window.location.pathname.split("/").pop();
+
+    if (protectedPages.includes(currentPage) && !getToken()) {
+        window.location.replace("login.html");
+    }
+}
+
+window.addEventListener("pageshow", checkAuthentication);
+
+document.addEventListener("DOMContentLoaded", checkAuthentication);
