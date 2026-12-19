@@ -49,3 +49,38 @@ async function authRequest(endpoint, options = {}) {
 
     return data;
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const toggleButtons = document.querySelectorAll(".toggle-password");
+
+    toggleButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const targetId = button.dataset.target;
+            const passwordInput = document.getElementById(targetId);
+
+            if (!passwordInput) return;
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+
+                button.innerHTML = '<i class="fa-regular fa-eye-slash"></i>';
+                button.setAttribute("aria-label", "Hide password");
+
+            } else {
+
+                passwordInput.type = "password";
+
+                button.innerHTML = '<i class="fa-regular fa-eye"></i>';
+                button.setAttribute("aria-label", "Show password");
+
+            }
+
+        });
+
+    });
+
+});

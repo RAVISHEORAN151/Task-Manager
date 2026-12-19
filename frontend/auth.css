@@ -1316,3 +1316,8 @@ body.dark-mode .btn-auth-primary {
 .auth-page:has(.auth-message) .auth-card-head .auth-logo {
   margin-bottom: 0;
 }
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
