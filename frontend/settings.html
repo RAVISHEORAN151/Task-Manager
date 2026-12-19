@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2f8f83">
+  <title>Settings — TaskFlow</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="page-inner">
+
+  <header class="topbar">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">
+        <i class="fa-brands fa-earlybirds"></i>
+      </span>
+      <span class="logo-text">
+        <span class="logo-task">Task</span>
+        <span class="logo-flow">Flow</span>
+      </span>
+    </a>
+
+    <nav class="topnav">
+      <a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+      <a href="profile.html"><i class="fa-regular fa-user"></i> Profile</a>
+      <a href="settings.html" class="active"><i class="fa-solid fa-gear"></i> Settings</a>
+      <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help</a>
+      <a href="logout.html" data-logout>
+        <i class="fa-solid fa-right-from-bracket"></i> Log out
+      </a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="settings-layout">
+
+      <div class="settings-left">
+
+        <p class="group-label">Quick actions</p>
+
+        <section class="matrix" aria-label="Quick actions">
+
+          <button type="button" class="action-card" id="mark-all-complete">
+            <i class="fa-solid fa-circle-check"></i>
+            <span class="action-title">Mark all complete</span>
+            <span class="action-desc">Set every task as done</span>
+          </button>
+
+          <button type="button" class="action-card" id="mark-all-incomplete">
+            <i class="fa-regular fa-circle"></i>
+            <span class="action-title">Mark all incomplete</span>
+            <span class="action-desc">Set every task as pending</span>
+          </button>
+
+          <button type="button" class="action-card" id="clear-completed">
+            <i class="fa-solid fa-broom"></i>
+            <span class="action-title">Clear completed</span>
+            <span class="action-desc">Move done tasks to trash</span>
+          </button>
+
+          <button type="button" class="action-card" id="export-tasks">
+            <i class="fa-solid fa-download"></i>
+            <span class="action-title">Export tasks</span>
+            <span class="action-desc">Download a JSON backup</span>
+          </button>
+
+          <button type="button" class="action-card" id="import-tasks">
+            <i class="fa-solid fa-upload"></i>
+            <span class="action-title">Import tasks</span>
+            <span class="action-desc">Restore from a JSON file</span>
+          </button>
+
+          <button type="button" class="action-card" id="restore-all-trash">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span class="action-title">Restore all</span>
+            <span class="action-desc">Bring back deleted tasks</span>
+          </button>
+
+          <button type="button" class="action-card tone-warn" id="empty-trash">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+            <span class="action-title">Empty trash</span>
+            <span class="action-desc">Delete forever</span>
+          </button>
+
+          <button type="button" class="action-card tone-warn" id="delete-all-tasks">
+            <i class="fa-regular fa-trash-can"></i>
+            <span class="action-title">Delete all tasks</span>
+            <span class="action-desc">Move the list to trash</span>
+          </button>
+
+          <button type="button" class="action-card tone-danger" id="delete-account">
+            <i class="fa-solid fa-user-xmark"></i>
+            <span class="action-title">Delete account</span>
+            <span class="action-desc">Demo only</span>
+          </button>
+
+        </section>
+
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+
+        <section class="card">
+
+          <h2><i class="fa-solid fa-lock"></i> Password</h2>
+          <p class="card-desc">Use at least 8 characters.</p>
+
+          <form class="form" id="password-form">
+
+            <div class="form-group">
+              <label for="current">Current password</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input
+                  type="password"
+                  id="current"
+                  name="currentPassword"
+                  autocomplete="current-password"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="new-pass">New password</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-key input-icon"></i>
+                <input
+                  type="password"
+                  id="new-pass"
+                  name="newPassword"
+                  minlength="8"
+                  autocomplete="new-password"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="new-confirm">Confirm new password</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-key input-icon"></i>
+                <input
+                  type="password"
+                  id="new-confirm"
+                  name="confirmPassword"
+                  minlength="8"
+                  autocomplete="new-password"
+                  required
+                >
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary-solid">
+              Update password
+            </button>
+
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <a href="index.html">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+
+    <a href="profile.html">
+      <i class="fa-regular fa-user"></i>
+      <span>Profile</span>
+    </a>
+
+    <a href="settings.html" class="active">
+      <i class="fa-solid fa-gear"></i>
+      <span>Settings</span>
+    </a>
+
+    <a href="help.html">
+      <i class="fa-regular fa-circle-question"></i>
+      <span>Help</span>
+    </a>
+  </nav>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/logout.js"></script>
+  <script src="js/settings.js"></script>
+
+</body>
+</html>

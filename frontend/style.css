@@ -1,0 +1,2121 @@
+
+:root {
+  color-scheme: light;
+
+  --page: #f1f6f5;
+  --surface: #ffffff;
+  --surface-2: #f6faf9;
+  --hover: #e8f2f0;
+
+  --text: #1e2c2a;
+  --muted: #66787a;
+  --border: #dde8e5;
+  --border-strong: #b7cdc8;
+
+  --accent: #2f8f83;
+  --accent-strong: #247a6f;
+  --accent-soft: #dff0ed;
+
+  --high: #c9635b;  --high-bg: #fbebe9;
+  --med:  #b47c1f;  --med-bg:  #fbf2de;
+  --low:  #38916c;  --low-bg:  #e2f3ea;
+
+  --work: #4a7ea8;      --work-bg: #e3edf6;
+  --personal: #7a6eb0;  --personal-bg: #edeaf7;
+  --shopping: #c0794a;  --shopping-bg: #faeee3;
+  --health: #38916c;    --health-bg: #e2f3ea;
+
+  --shadow: 0 0.2rem 1rem rgba(30, 70, 62, 0.07);
+  --shadow-lg: 0 0.75rem 2rem rgba(30, 70, 62, 0.15);
+
+  --nav-h: 4rem;
+  --sidebar-w: 18.5rem;
+  --gap: 0.75rem;
+  --scroll-w: 0.8rem;
+}
+
+body.dark-mode {
+  color-scheme: dark;
+
+  --page: #0f1716;
+  --surface: #172321;
+  --surface-2: #1c2c2a;
+  --hover: #243735;
+
+  --text: #e3eeeb;
+  --muted: #8ea6a2;
+  --border: #263836;
+  --border-strong: #3b524f;
+
+  --accent: #5cc2b3;
+  --accent-strong: #7dd3c6;
+  --accent-soft: rgba(92, 194, 179, 0.14);
+
+  --high: #ee8d85;  --high-bg: rgba(238, 141, 133, 0.14);
+  --med:  #e3b25f;  --med-bg:  rgba(227, 178, 95, 0.14);
+  --low:  #6fd0a5;  --low-bg:  rgba(111, 208, 165, 0.14);
+
+  --work: #7fb4dc;      --work-bg: rgba(127, 180, 220, 0.14);
+  --personal: #b3a8e6;  --personal-bg: rgba(179, 168, 230, 0.15);
+  --shopping: #e2a577;  --shopping-bg: rgba(226, 165, 119, 0.14);
+  --health: #6fd0a5;    --health-bg: rgba(111, 208, 165, 0.14);
+
+  --shadow: 0 0.2rem 1rem rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 0.75rem 2rem rgba(0, 0, 0, 0.5);
+}
+
+
+/* ---------------------------------------------------------
+   2. BASE
+--------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--page);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.25s, color 0.25s;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 0.15rem solid var(--accent);
+  outline-offset: 0.15rem;
+}
+
+
+/* ---------------------------------------------------------
+   3. SCROLLBARS (thicker, rounded, easy to grab)
+--------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: var(--scroll-w);
+  height: var(--scroll-w);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-2);
+  border-radius: 1rem;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border: 0.2rem solid var(--surface-2);
+  border-radius: 1rem;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Firefox only (Chrome ignores ::-webkit-scrollbar when these are set) */
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: var(--border-strong) var(--surface-2);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   4. HEADER
+--------------------------------------------------------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 34rem) 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1.25rem;
+  background: var(--surface);
+  box-shadow:
+    0 1px 0 var(--border),
+    0 0.6rem 1.5rem -0.9rem rgba(30, 70, 62, 0.25);
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: max-content;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 2.8rem;
+  height: 2.8rem;
+
+  border-radius: 0.85rem;
+  background: linear-gradient(145deg, var(--accent), var(--accent-strong));
+
+  color: #ffffff;
+  font-size: 1.4rem;
+  line-height: 1;
+
+  overflow: hidden;
+  box-shadow: 0 0.25rem 0.7rem rgba(47, 143, 131, 0.35);
+}
+
+.logo-icon i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+body.dark-mode .logo-icon {
+  color: #0b1b19;
+}
+
+.logo-text {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.logo-task { color: var(--text); }
+.logo-flow { color: var(--accent); }
+
+/* Search */
+.Whole-Search-bar {
+  position: relative;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.8rem;
+  padding: 0.3rem 0.45rem 0.3rem 1.1rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999rem;
+  color: var(--muted);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.search-bar:focus-within {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 0.25rem var(--accent-soft);
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 0.95rem;
+}
+
+.search-bar input::placeholder {
+  color: var(--muted);
+}
+
+.search-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.kbd {
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.3rem;
+  background: var(--hover);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.voice-btn {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.voice-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.voice-btn.listening {
+  background: var(--high-bg);
+  color: var(--high);
+  animation: pulse 1.2s ease infinite;
+}
+
+@keyframes pulse {
+  50% { box-shadow: 0 0 0 0.45rem var(--high-bg); }
+}
+
+/* Suggestions (only visible when it has items) */
+.suggestions-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  max-height: 16rem;
+  overflow: auto;
+  padding: 0.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.Whole-Search-bar:focus-within .suggestions-menu:has(.suggestions-item) {
+  display: block;
+}
+
+.suggestions-item {
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.6rem;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.suggestions-item:hover {
+  background: var(--hover);
+  color: var(--accent-strong);
+}
+
+/* Header actions */
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.9rem;
+}
+
+/* Theme toggle */
+.toggle-switch {
+  position: relative;
+  display: inline-flex;
+  width: 2.6rem;
+  height: 2.6rem;
+  cursor: pointer;
+}
+
+.toggle-switch input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.toggle-switch:hover .slider {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.toggle-icon {
+  grid-area: 1 / 1;
+  font-size: 1rem;
+  transition: opacity 0.2s, transform 0.3s;
+}
+
+.moon-icon {
+  color: var(--accent);
+}
+
+.sun-icon {
+  color: var(--med);
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.6);
+}
+
+.toggle-switch input:checked + .slider .moon-icon {
+  opacity: 0;
+  transform: rotate(60deg) scale(0.6);
+}
+
+.toggle-switch input:checked + .slider .sun-icon {
+  opacity: 1;
+  transform: none;
+}
+
+.toggle-switch input:focus-visible + .slider {
+  outline: 0.15rem solid var(--accent);
+  outline-offset: 0.15rem;
+}
+
+/* User menu */
+.user-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.2rem 0.7rem 0.2rem 0.2rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.user-menu:hover,
+.user-menu:focus-within {
+  background: var(--hover);
+  border-color: var(--border-strong);
+}
+
+.user-menu img {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent-soft);
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.user-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.user-role {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.user-menu > .fa-chevron-down {
+  font-size: 0.7rem;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+
+.user-menu:focus-within > .fa-chevron-down {
+  transform: rotate(180deg);
+}
+
+.img-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 11rem;
+  padding: 0.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-lg);
+}
+
+/* invisible bridge so the menu doesn't close while the mouse crosses the gap */
+.img-menu::before {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  left: 0;
+  right: 0;
+  height: 0.6rem;
+}
+
+.user-menu:hover .img-menu,
+.user-menu:focus-within .img-menu {
+  display: block;
+}
+
+.img-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.65rem;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.img-item i {
+  width: 1.1rem;
+  color: var(--accent);
+}
+
+.img-item:hover {
+  background: var(--hover);
+}
+
+
+/* ---------------------------------------------------------
+   5. PAGE LAYOUT (tight spacing, full width)
+--------------------------------------------------------- */
+.main {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  gap: var(--gap);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+}
+
+
+/* ---------------------------------------------------------
+   6. SIDEBAR
+   Every box (.filter-item) is fixed to its full size
+   (flex-shrink: 0) so nothing is ever squeezed or cut.
+--------------------------------------------------------- */
+.sidebar {
+  position: sticky;
+  top: 4.6rem;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  padding: 1rem 0.9rem;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  box-shadow: var(--shadow);
+}
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 0.15rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3rem 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.7rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.filter-item:hover {
+  background: var(--hover);
+}
+
+.filter-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.filter-left i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 0.55rem;
+  font-size: 0.82rem;
+}
+
+.count {
+  flex-shrink: 0;
+  min-width: 1.6rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999rem;
+  background: var(--hover);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Icon colors */
+.category-work     { color: var(--work);     background: var(--work-bg); }
+.category-personal { color: var(--personal); background: var(--personal-bg); }
+.category-shopping { color: var(--shopping); background: var(--shopping-bg); }
+.category-health   { color: var(--health);   background: var(--health-bg); }
+
+.priority-high   { color: var(--high); background: var(--high-bg); }
+.priority-medium { color: var(--med);  background: var(--med-bg); }
+.priority-low    { color: var(--low);  background: var(--low-bg); }
+
+.status-all       { color: var(--muted); background: var(--hover); }
+.status-pending   { color: var(--med);   background: var(--med-bg); }
+.status-completed { color: var(--low);   background: var(--low-bg); }
+
+.divider {
+  flex-shrink: 0;
+  height: 1px;
+  margin: 0.5rem 0;
+  border: 0;
+  background: var(--border);
+}
+
+.sort-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  padding: 0.3rem 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.sort-row select {
+  max-width: 8.5rem;
+  padding: 0.3rem 0.45rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.help-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--accent-soft);
+  border-radius: 0.9rem;
+  color: var(--accent-strong);
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.help-card:hover {
+  transform: translateY(-0.1rem);
+}
+
+.help-content {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.help-content i {
+  font-size: 1.1rem;
+}
+
+.help-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.help-subtitle {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+
+/* ---------------------------------------------------------
+   7. DASHBOARD
+--------------------------------------------------------- */
+.dashboard {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.dashboard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  box-shadow: var(--shadow);
+}
+
+.dashboard-header h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.welcome-text {
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Clock */
+.clock-widget {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-shrink: 0;
+  padding: 0.45rem 0.9rem 0.45rem 0.5rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999rem;
+}
+
+.clock-circle {
+  position: relative;
+  width: 3.6rem;
+  height: 3.6rem;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+}
+
+.clock-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.clock-tick {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 0.3rem;
+  margin: -0.15rem 0 0 -1px;
+  background: var(--border-strong);
+  transform: rotate(calc(var(--i) * 30deg)) translateY(-1.3rem);
+}
+
+.clock-hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  border-radius: 1rem;
+  transform-origin: bottom center;
+}
+
+.hour-hand   { width: 3px; height: 0.9rem;  margin-left: -1.5px; background: var(--text); }
+.minute-hand { width: 2px; height: 1.25rem; margin-left: -1px;   background: var(--accent); }
+.second-hand { width: 1px; height: 1.4rem;  margin-left: -0.5px; background: var(--high); }
+
+.clock-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin: -0.2rem 0 0 -0.2rem;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.clock-time {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-date {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 0.85rem;
+  font-size: 1.1rem;
+}
+
+.stat-card.total .stat-icon         { background: var(--accent-soft); color: var(--accent); }
+.stat-card.completed .stat-icon     { background: var(--low-bg);      color: var(--low); }
+.stat-card.pending .stat-icon       { background: var(--med-bg);      color: var(--med); }
+.stat-card.high-priority .stat-icon { background: var(--high-bg);     color: var(--high); }
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* Tasks panel + toolbar */
+.tasks-panel {
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  box-shadow: var(--shadow);
+}
+
+.tasks-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover {
+  background: var(--accent-strong);
+  transform: translateY(-0.1rem);
+}
+
+body.dark-mode .btn-primary {
+  color: #0b1b19;
+}
+
+.toolbar-search,
+.toolbar-select {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  color: var(--muted);
+}
+
+.toolbar-search:focus-within,
+.toolbar-select:focus-within {
+  border-color: var(--accent);
+}
+
+.toolbar-search input,
+.toolbar-select select {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 0.9rem;
+}
+
+.toolbar-select select {
+  cursor: pointer;
+}
+
+.toolbar-select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.pending-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999rem;
+  background: var(--med-bg);
+  color: var(--med);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge-number {
+  font-weight: 800;
+}
+
+.panel-divider {
+  height: 1px;
+  margin: 0.9rem 0;
+  border: 0;
+  background: var(--border);
+}
+
+
+/* ---------------------------------------------------------
+   8. TASK LIST
+--------------------------------------------------------- */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.task-list:empty::after {
+  content: "No tasks yet. Tap Add Task to plan your first one.";
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.task-item {
+  display: grid;
+  grid-template-columns:
+    minmax(10rem, 2.2fr)
+    minmax(6.5rem, 0.9fr)
+    minmax(6rem, 0.9fr)
+    minmax(7rem, 1fr)
+    auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.task-item:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+.task-item:has(.checkBoxStyle:checked) {
+  background: var(--surface-2);
+}
+
+.task-item:has(.checkBoxStyle:checked) .tag {
+  opacity: 0.6;
+}
+
+/* Custom checkbox */
+.task-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+}
+
+.checkBoxStyle {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.custom-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  color: transparent;
+  font-size: 0.7rem;
+  pointer-events: none;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.custom-check i {
+  transform: scale(0);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.task-check:hover .custom-check {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.22rem var(--accent-soft);
+}
+
+.checkBoxStyle:checked + .custom-check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 0.22rem var(--accent-soft);
+}
+
+.checkBoxStyle:checked + .custom-check i {
+  transform: scale(1);
+}
+
+body.dark-mode .checkBoxStyle:checked + .custom-check {
+  color: #0b1b19;
+}
+
+.checkBoxStyle:focus-visible + .custom-check {
+  outline: 0.15rem solid var(--accent);
+  outline-offset: 0.15rem;
+}
+
+.checkBoxStyle:active + .custom-check {
+  transform: scale(0.9);
+}
+
+/* Title and inline editing */
+.task-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.task-name {
+  overflow: hidden;
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.task-name.completed-name {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.edit-input,
+.edit-select {
+  min-width: 0;
+  padding: 0.45rem 0.65rem;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+  outline: 0;
+}
+
+.edit-input {
+  flex: 1;
+}
+
+.edit-input:focus,
+.edit-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem var(--accent-soft);
+}
+
+/* Tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tag i {
+  font-size: 0.75rem;
+}
+
+.category-work-tag     { background: var(--work-bg);     color: var(--work); }
+.category-personal-tag { background: var(--personal-bg); color: var(--personal); }
+.category-shopping-tag { background: var(--shopping-bg); color: var(--shopping); }
+.category-health-tag   { background: var(--health-bg);   color: var(--health); }
+
+.priority-tag.high   { background: var(--high-bg); color: var(--high); }
+.priority-tag.medium { background: var(--med-bg);  color: var(--med); }
+.priority-tag.low    { background: var(--low-bg);  color: var(--low); }
+
+/* Date and actions */
+.task-date {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.task-actions {
+  display: flex;
+  justify-self: end;
+  gap: 0.2rem;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 0.65rem;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.icon-btn.edit:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.icon-btn.delete:hover {
+  background: var(--high-bg);
+  color: var(--high);
+}
+
+.save-btn {
+  width: auto;
+  padding: 0 0.8rem;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+
+/* ---------------------------------------------------------
+   9. TOAST AND BOTTOM NAV
+--------------------------------------------------------- */
+.voice-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-h) + 1.2rem);
+  z-index: 200;
+  max-width: 90vw;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999rem;
+  background: var(--text);
+  color: var(--surface);
+  font-size: 0.85rem;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 1rem);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.voice-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Mobile only */
+.bottom-nav {
+  display: none;
+}
+
+
+/* ---------------------------------------------------------
+   10. DESKTOP APP SHELL
+   Header fixed; sidebar and dashboard share one height and
+   scroll independently. Needs <body class="app-shell">.
+--------------------------------------------------------- */
+@media (min-width: 821px) {
+  body.app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+
+  .app-shell .header {
+    position: relative;
+    flex: none;
+  }
+
+  .app-shell .main {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  /* Sidebar: same height as the dashboard.
+     If the screen is short it scrolls, and every box keeps its
+     full size, so nothing is squeezed or half-hidden. */
+  .app-shell .sidebar {
+    position: static;
+    align-self: stretch;
+    justify-content: space-between;
+    gap: 0.35rem;
+
+    padding: 1rem 0.5rem 1rem 0.9rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 1rem;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  .app-shell .help-card {
+    margin-top: 0.6rem;
+  }
+
+  /* Dashboard scrolls; top cards never shrink */
+  .app-shell .dashboard {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 0.3rem;
+  }
+
+  .app-shell .dashboard-top,
+  .app-shell .stats-grid {
+    flex: none;
+  }
+
+  .app-shell .tasks-panel {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 20rem;
+  }
+
+  .app-shell .tasks-toolbar,
+  .app-shell .panel-divider {
+    flex: none;
+  }
+
+  .app-shell .task-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.15rem 0.4rem 0.15rem 0.15rem;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   11. TABLET
+--------------------------------------------------------- */
+@media (max-width: 1100px) {
+  :root {
+    --sidebar-w: 16.5rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   12. MOBILE
+--------------------------------------------------------- */
+@media (max-width: 820px) {
+  body {
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  }
+
+  /* Header: logo + actions, then full-width search */
+  .header {
+    grid-template-columns: 1fr auto;
+    gap: 0.6rem;
+    padding: 0.55rem 0.8rem;
+  }
+
+  .Whole-Search-bar {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .search-shortcuts,
+  .user-meta,
+  .user-menu > .fa-chevron-down {
+    display: none;
+  }
+
+  .user-menu {
+    padding: 0;
+  }
+
+  .header-actions {
+    gap: 0.7rem;
+  }
+
+  .main {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+    padding: 0.6rem;
+  }
+
+  /* Sidebar becomes a swipeable chip row.
+     - It bleeds to the screen edges (negative margin) so chips
+       slide out cleanly instead of being cut by the page padding.
+     - scroll-snap "mandatory" makes every swipe stop with a chip
+       aligned at the left edge, never half-cut there.
+     - The ::after spacer lets the last chip scroll fully into view. */
+  .sidebar {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+
+    min-width: 0;
+    margin-inline: -0.6rem;
+    padding: 0.2rem 0.6rem 0.5rem;
+
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.6rem;
+    scrollbar-width: none;
+  }
+
+  .sidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar::after {
+    content: "";
+    flex: 0 0 0.1rem;
+  }
+
+  .sidebar-section {
+    display: contents;
+  }
+
+  .section-header,
+  .divider,
+  .sort-row,
+  .help-card {
+    display: none;
+  }
+
+  .filter-item {
+    flex: 0 0 auto;
+    gap: 0.6rem;
+    padding: 0.35rem 0.6rem 0.35rem 0.4rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999rem;
+    scroll-snap-align: start;
+  }
+
+  .filter-left {
+    font-size: 0.85rem;
+  }
+
+  .filter-left i {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+  }
+
+  /* Dashboard */
+  .dashboard {
+    gap: 0.7rem;
+  }
+
+  .dashboard-top {
+    padding: 0.85rem 1rem;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .welcome-text {
+    font-size: 0.85rem;
+  }
+
+  .clock-circle {
+    display: none;
+  }
+
+  .clock-widget {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    padding: 0.35rem 0.8rem;
+    border-radius: 0.9rem;
+    text-align: right;
+  }
+
+  .clock-time {
+    font-size: 1rem;
+  }
+
+  .clock-date {
+    max-width: 7rem;
+    font-size: 0.68rem;
+  }
+
+  .stats-grid {
+    gap: 0.6rem;
+  }
+
+  .stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.8rem;
+  }
+
+  .stat-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 0.95rem;
+  }
+
+  .stat-value {
+    font-size: 1.35rem;
+  }
+
+  /* Toolbar */
+  .tasks-panel {
+    padding: 0.8rem;
+  }
+
+  .tasks-toolbar {
+    gap: 0.5rem;
+  }
+
+  .toolbar-search {
+    flex: 1 1 100%;
+  }
+
+  .toolbar-select {
+    flex: 1 1 calc(50% - 0.25rem);
+  }
+
+  .toolbar-select select {
+    width: 100%;
+  }
+
+  .pending-badge {
+    flex: 1 1 100%;
+    order: -1;
+    margin-left: 0;
+  }
+
+  /* Floating add button */
+  .btn-primary {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(var(--nav-h) + 1rem + env(safe-area-inset-bottom));
+    z-index: 60;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .btn-label {
+    display: none;
+  }
+
+  /* Task card: title + actions, then tags */
+  .task-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.5rem;
+    padding: 0.8rem;
+  }
+
+  .task-title {
+    order: 1;
+    flex: 1 1 calc(100% - 7.5rem);
+  }
+
+  .task-actions {
+    order: 2;
+  }
+
+  .tag,
+  .task-date,
+  .edit-select {
+    order: 3;
+  }
+
+  .task-date {
+    margin-left: auto;
+    font-size: 0.8rem;
+  }
+
+  .task-check {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -0.25rem -0.2rem -0.25rem -0.4rem;
+  }
+
+  .edit-select {
+    flex: 1 1 40%;
+    max-width: none;
+  }
+
+  .task-date .edit-input {
+    width: 100%;
+  }
+
+  .icon-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  /* Bottom navigation */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: flex;
+    height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .bottom-nav a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .bottom-nav a i {
+    font-size: 1.15rem;
+  }
+
+  .bottom-nav a.active {
+    color: var(--accent);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   13. SMALL PHONES
+--------------------------------------------------------- */
+@media (max-width: 420px) {
+  .logo-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.25rem;
+  }
+
+  .logo-text {
+    font-size: 1.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.74rem;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   14. REDUCED MOTION
+--------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   TaskFlow dropdown options
+   Rounded options · soft teal hover (no grey) · gap between options
+   Replace your old "TaskFlow dropdown options" block with this.
+========================================================= */
+
+/* ---------- No arrow icon (all browsers) ---------- */
+/* =========================================================
+   Custom select lists (toolbar · sort · inline edit)
+========================================================= */
+
+/* toolbar + sort: no arrow, flat look */
+.toolbar-select select,
+.sort-row select,
+body.dark-mode .toolbar-select select,
+body.dark-mode .sort-row select {
+  background-image: none;
+  padding-right: 0.6rem;
+}
+
+/* Fallback browsers (Firefox, older versions): remove the native arrow
+   only on toolbar and sort; edit selects keep theirs */
+@supports not (appearance: base-select) {
+  .toolbar-select select,
+  .sort-row select {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+/* Fallback option colours (browser draws the list itself) */
+:is(.toolbar-select select, .sort-row select, select.edit-select) option {
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+:is(.toolbar-select select, .sort-row select, select.edit-select) option:checked {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+body.dark-mode :is(.toolbar-select select, .sort-row select, select.edit-select) option:checked {
+  color: #0b1b19;
+}
+
+
+/* ---------- Full custom list (Chrome / Edge 135+, Safari 27+) ---------- */
+@supports (appearance: base-select) {
+
+  /* opt the select AND its picker in */
+  :is(.toolbar-select select, .sort-row select, select.edit-select),
+  :is(.toolbar-select select, .sort-row select, select.edit-select)::picker(select) {
+    appearance: base-select !important;
+  }
+
+  /* hide the arrow on toolbar + sort only */
+  .toolbar-select select::picker-icon,
+  .sort-row select::picker-icon {
+    display: none;
+  }
+
+  /* the floating list */
+  :is(.toolbar-select select, .sort-row select, select.edit-select)::picker(select) {
+    margin-top: 0.4rem;
+    padding: 0.4rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1.1rem;
+    box-shadow: var(--shadow-lg);
+  }
+
+  :is(.toolbar-select select, .sort-row select, select.edit-select)::picker(select):popover-open {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  /* one option */
+  :is(.toolbar-select select, .sort-row select, select.edit-select) option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 0.75rem;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  /* hover / keyboard focus */
+  :is(.toolbar-select select, .sort-row select, select.edit-select) option:hover,
+  :is(.toolbar-select select, .sort-row select, select.edit-select) option:focus-visible {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    outline: 0;
+  }
+
+  /* selected option */
+  :is(.toolbar-select select, .sort-row select, select.edit-select) option:checked {
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  :is(.toolbar-select select, .sort-row select, select.edit-select) option:checked:hover {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  body.dark-mode :is(.toolbar-select select, .sort-row select, select.edit-select) option:checked {
+    color: #0b1b19;
+  }
+
+  body.dark-mode :is(.toolbar-select select, .sort-row select, select.edit-select) option:checked:hover {
+    color: var(--accent-strong);
+  }
+
+  /* no tick icon */
+  :is(.toolbar-select select, .sort-row select, select.edit-select) option::checkmark {
+    display: none;
+  }
+}
+
+
+@media (min-width: 821px) and (max-width: 1032px) and (orientation: portrait) {
+
+  /* ---------- A. turn off the desktop app shell ---------- */
+  body.app-shell {
+    display: block;
+    height: auto;
+    overflow: visible;
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  }
+
+  .app-shell .header {
+    position: sticky;
+  }
+
+  .app-shell .main {
+    flex: none;
+    min-height: 0;
+    grid-template-rows: auto;
+  }
+
+  .app-shell .sidebar {
+    position: static;
+    align-self: auto;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    padding: 0.2rem 0.6rem 0.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-block: 0;
+    scrollbar-gutter: auto;
+    scrollbar-width: none;
+  }
+
+  .app-shell .dashboard {
+    height: auto;
+    min-height: 0;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+
+  .app-shell .tasks-panel {
+    display: block;
+    flex: none;
+    min-height: 0;
+  }
+
+  .app-shell .task-list {
+    flex: none;
+    min-height: 0;
+    overflow-y: visible;
+    padding: 0;
+  }
+
+
+  /* ---------- B. phone styles ---------- */
+  body {
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  }
+
+  /* Header: logo + actions, then full-width search */
+  .header {
+    grid-template-columns: 1fr auto;
+    gap: 0.6rem;
+    padding: 0.55rem 0.8rem;
+  }
+
+  .Whole-Search-bar {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .search-shortcuts,
+  .user-meta,
+  .user-menu > .fa-chevron-down {
+    display: none;
+  }
+
+  .user-menu {
+    padding: 0;
+  }
+
+  .header-actions {
+    gap: 0.7rem;
+  }
+
+  .main {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+    padding: 0.6rem;
+  }
+
+  /* Sidebar becomes a swipeable chip row */
+  .sidebar {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+
+    min-width: 0;
+    margin-inline: -0.6rem;
+    padding: 0.2rem 0.6rem 0.5rem;
+
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.6rem;
+    scrollbar-width: none;
+  }
+
+  .sidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar::after {
+    content: "";
+    flex: 0 0 0.1rem;
+  }
+
+  .sidebar-section {
+    display: contents;
+  }
+
+  .section-header,
+  .divider,
+  .sort-row,
+  .help-card {
+    display: none;
+  }
+
+  .filter-item {
+    flex: 0 0 auto;
+    gap: 0.6rem;
+    padding: 0.35rem 0.6rem 0.35rem 0.4rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999rem;
+    scroll-snap-align: start;
+  }
+
+  .filter-left {
+    font-size: 0.85rem;
+  }
+
+  .filter-left i {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+  }
+
+  /* Dashboard */
+  .dashboard {
+    gap: 0.7rem;
+  }
+
+  .dashboard-top {
+    padding: 0.85rem 1rem;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .welcome-text {
+    font-size: 0.85rem;
+  }
+
+  .clock-circle {
+    display: none;
+  }
+
+  .clock-widget {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    padding: 0.35rem 0.8rem;
+    border-radius: 0.9rem;
+    text-align: right;
+  }
+
+  .clock-time {
+    font-size: 1rem;
+  }
+
+  .clock-date {
+    max-width: 7rem;
+    font-size: 0.68rem;
+  }
+
+  .stats-grid {
+    gap: 0.6rem;
+  }
+
+  .stat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.8rem;
+  }
+
+  .stat-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 0.95rem;
+  }
+
+  .stat-value {
+    font-size: 1.35rem;
+  }
+
+  /* Toolbar */
+  .tasks-panel {
+    padding: 0.8rem;
+  }
+
+  .tasks-toolbar {
+    gap: 0.5rem;
+  }
+
+  .toolbar-search {
+    flex: 1 1 100%;
+  }
+
+  .toolbar-select {
+    flex: 1 1 calc(50% - 0.25rem);
+  }
+
+  .toolbar-select select {
+    width: 100%;
+  }
+
+  .pending-badge {
+    flex: 1 1 100%;
+    order: -1;
+    margin-left: 0;
+  }
+
+  /* Floating add button */
+  .btn-primary {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(var(--nav-h) + 1rem + env(safe-area-inset-bottom));
+    z-index: 60;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .btn-label {
+    display: none;
+  }
+
+  /* Task card: title + actions, then tags */
+  .task-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.5rem;
+    padding: 0.8rem;
+  }
+
+  .task-title {
+    order: 1;
+    flex: 1 1 calc(100% - 7.5rem);
+  }
+
+  .task-actions {
+    order: 2;
+  }
+
+  .tag,
+  .task-date,
+  .edit-select {
+    order: 3;
+  }
+
+  .task-date {
+    margin-left: auto;
+    font-size: 0.8rem;
+  }
+
+  .task-check {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -0.25rem -0.2rem -0.25rem -0.4rem;
+  }
+
+  .edit-select {
+    flex: 1 1 40%;
+    max-width: none;
+  }
+
+  .task-date .edit-input {
+    width: 100%;
+  }
+
+  .icon-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  /* Bottom navigation */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: flex;
+    height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .bottom-nav a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .bottom-nav a i {
+    font-size: 1.15rem;
+  }
+
+  .bottom-nav a.active {
+    color: var(--accent);
+  }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2f8f83">
+  <title>Help & Tips — TaskFlow</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="page-inner">
+  <header class="topbar">
+        <a href="index.html" class="logo">
+      <span class="logo-icon">
+        <i class="fa-brands fa-earlybirds"></i>
+      </span>
+
+      <span class="logo-text">
+        <span class="logo-task">Task</span>
+        <span class="logo-flow">Flow</span>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+      <a href="profile.html"><i class="fa-regular fa-user"></i> Profile</a>
+      <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+      <a href="help.html" class="active"><i class="fa-regular fa-circle-question"></i> Help</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="steps" aria-label="Quick start">
+      <div class="step"><i class="fa-solid fa-plus"></i><div><strong>Add a task</strong><br><span>Name it, pick a category and priority, then save.</span></div></div>
+      <div class="step"><i class="fa-solid fa-circle-check"></i><div><strong>Tick it off</strong><br><span>Tap the circle on the left when it's done.</span></div></div>
+      <div class="step"><i class="fa-solid fa-filter"></i><div><strong>Stay focused</strong><br><span>Filter by category or priority to see what matters now.</span></div></div>
+    </section>
+
+    <section class="faq">
+      <details open>
+        <summary><i class="fa-solid fa-rocket"></i> Getting started</summary>
+        <ul>
+          <li><strong>Add:</strong> tap <em>Add Task</em> (the + button on phones).</li>
+          <li><strong>Edit or delete:</strong> use the pencil and bin icons on a task.</li>
+          <li><strong>Dark mode:</strong> use the moon/sun switch in the header.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><i class="fa-solid fa-magnifying-glass"></i> Search, filter and sort</summary>
+        <ul>
+          <li><strong>Header search:</strong> type to see suggestions. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to jump to it.</li>
+          <li><strong>Voice:</strong> tap the mic and say “add task buy milk”.</li>
+          <li><strong>Dropdowns:</strong> narrow the list by category or priority.</li>
+          <li><strong>Sort:</strong> by date or priority from the sidebar.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><i class="fa-regular fa-trash-can"></i> Trash and recovery</summary>
+        <ul>
+          <li>Deleted tasks wait in <strong>Settings → Recently deleted</strong>.</li>
+          <li><strong>Restore</strong> brings a task back.</li>
+          <li><strong>Delete forever</strong> and <strong>Empty trash</strong> can't be undone.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><i class="fa-solid fa-bolt"></i> Bulk actions and backups</summary>
+        <ul>
+          <li><strong>Mark all complete or incomplete</strong> updates every task at once.</li>
+          <li><strong>Clear completed</strong> sends only finished tasks to trash.</li>
+          <li><strong>Export</strong> saves a JSON backup. <strong>Import</strong> restores it.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><i class="fa-solid fa-lightbulb"></i> Tips for staying on track</summary>
+        <ul>
+          <li>Keep <strong>High</strong> for what must happen today or tomorrow.</li>
+          <li>Stick to the same categories so filters stay useful.</li>
+          <li>Break big tasks into small ones you can finish in one sitting.</li>
+        </ul>
+      </details>
+      <details>
+        <summary><i class="fa-solid fa-database"></i> Where is my data?</summary>
+        <ul>
+          <li>Tasks are stored in this browser (<code>localStorage</code>).</li>
+          <li>Clearing site data removes them, so export a backup now and then.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <a href="index.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
+    <a href="profile.html"><i class="fa-regular fa-user"></i><span>Profile</span></a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+    <a href="help.html" class="active"><i class="fa-regular fa-circle-question"></i><span>Help</span></a>
+  </nav>
+
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

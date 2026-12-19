@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2f8f83">
+    <title>TaskFlow Task Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="app-shell">
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">
+                <i class="fa-brands fa-earlybirds"></i>
+            </span>
+            <span class="logo-text">
+                <span class="logo-task">Task</span>
+                <span class="logo-flow">Flow</span>
+            </span>
+        </a>
+
+        <div class="Whole-Search-bar">
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search or say “add task buy milk”" class="searchBar" id="main-search">
+                <button type="button" class="voice-btn" id="voice-btn" title="Voice input" aria-label="Start voice input">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <div class="search-shortcuts">
+                    <i class="fa-regular fa-keyboard"></i>
+                    <span class="kbd">Ctrl K</span>
+                </div>
+            </div>
+            <div class="suggestions-menu"></div>
+        </div>
+
+        <div class="header-actions">
+
+            <div class="theme-toggle">
+                <label class="toggle-switch" aria-label="Toggle dark mode">
+                    <input type="checkbox" id="theme-toggle" aria-label="Toggle dark mode">
+                    <span class="slider">
+                        <i class="toggle-icon moon-icon fa-solid fa-moon" aria-hidden="true"></i>
+                        <i class="toggle-icon sun-icon fa-solid fa-sun" aria-hidden="true"></i>
+                    </span>
+                </label>
+            </div>
+
+            <div class="user-menu" tabindex="0">
+                <img src="https://thumbs.dreamstime.com/b/cctv-vector-illustration-man-sitting-deck-chair-under-palm-tree-coconut-beach-holding-laptop-his-hands-190275211.jpg" alt="User avatar">
+                <div class="user-meta">
+                    <span class="user-name">User</span>
+                    <span class="user-role">Workspace</span>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+                <div class="img-menu">
+                    <a href="profile.html" class="img-item">
+                        <i class="fa-regular fa-user"></i> Profile
+                    </a>
+                    <a href="settings.html" class="img-item">
+                        <i class="fa-solid fa-gear"></i> Settings
+                    </a>
+                    <a href="logout.html" class="img-item" data-logout>
+                        <i class="fa-solid fa-right-from-bracket"></i> Log out
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="main">
+
+        <aside class="sidebar">
+
+            <section class="sidebar-section">
+
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fa-regular fa-folder"></i>
+                        <span>Categories</span>
+                    </div>
+                </div>
+
+                <div class="filter-item" data-category="Work">
+                    <div class="filter-left">
+                        <i class="fa-solid fa-laptop-code category-work"></i>
+                        <span>Work</span>
+                    </div>
+                    <span class="count">0</span>
+                </div>
+
+                <div class="filter-item" data-category="Personal">
+                    <div class="filter-left">
+                        <i class="fa-solid fa-mug-hot category-personal"></i>
+                        <span>Personal</span>
+                    </div>
+                    <span class="count">0</span>
+                </div>
+
+                <div class="filter-item" data-category="Shopping">
+                    <div class="filter-left">
+                        <i class="fa-solid fa-bag-shopping category-shopping"></i>
+                        <span>Shopping</span>
+                    </div>
+                    <span class="count">0</span>
+                </div>
+
+                <div class="filter-item" data-category="Health">
+                    <div class="filter-left">
+                        <i class="fa-solid fa-spa category-health"></i>
+                        <span>Health</span>
+                    </div>
+                    <span class="count">0</span>
+                </div>
+
+            </section>
+
+            <hr class="divider">
+
+            <section class="sidebar-section">
+
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fa-solid fa-signal"></i>
+                        <span>Priority</span>
+                    </div>
+                </div>
+
+                <div class="filter-item" data-priority="High">
+                    <div class="filter-left">
+                        <i class="fa-solid fa-angles-up priority-high"></i>
+                        <span>High</span>
+                    </div>
+                    <span class="count">0</span>
+                </div>
+
+                <div class="filter-item" data-priority="Medium">
+                    <div class="filter-left">
+                        <i class="fa-solid fa-grip-lines priority-medium"></i>
+                        <span>Medium</span>
+                    </div>
+                    <span class="count">0</span>
+                </div>
+
+                <div class="filter-item" data-priority="Low">
+                    <div class="filter-left">
+                        <i class="fa-solid fa-angles-down priority-low"></i>
+                        <span>Low</span>
+                    </div>
+                    <span class="count">0</span>
+                </div>
+
+            </section>
+
+            <hr class="divider">
+
+            <section class="sidebar-section">
+
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fa-solid fa-list"></i>
+                        <span>Status</span>
+                    </div>
+                </div>
+
+                <div class="filter-item" data-status="all">
+                    <div class="filter-left">
+                        <i class="fa-solid fa-layer-group status-all"></i>
+                        <span>All</span>
+                    </div>
+                    <span class="count">0</span>
+                </div>
+
+                <div class="filter-item" data-status="pending">
+                    <div class="filter-left">
+                        <i class="fa-solid fa-hourglass-half status-pending"></i>
+                        <span>Pending</span>
+                    </div>
+                    <span class="count">0</span>
+                </div>
+
+                <div class="filter-item" data-status="completed">
+                    <div class="filter-left">
+                        <i class="fa-solid fa-circle-check status-completed"></i>
+                        <span>Completed</span>
+                    </div>
+                    <span class="count">0</span>
+                </div>
+
+            </section>
+
+            <hr class="divider">
+
+            <section class="sidebar-section">
+
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fa-solid fa-arrows-up-down"></i>
+                        <span>Sort by</span>
+                    </div>
+                </div>
+
+                <div class="sort-row">
+                    <label for="sort-date">Date</label>
+                    <select id="sort-date">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                    </select>
+                </div>
+
+                <div class="sort-row">
+                    <label for="sort-priority">Priority</label>
+                    <select id="sort-priority">
+                        <option value="high">High → Low</option>
+                        <option value="low-high">Low → High</option>
+                    </select>
+                </div>
+
+            </section>
+
+            <a href="help.html" class="help-card">
+                <div class="help-content">
+                    <i class="fa-regular fa-circle-question"></i>
+                    <div>
+                        <p class="help-title">Need help?</p>
+                        <p class="help-subtitle">Guide and tips</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </aside>
+
+        <section class="dashboard">
+
+            <div class="dashboard-top">
+
+                <div class="dashboard-header">
+                    <h1>Dashboard</h1>
+                    <p class="welcome-text">Welcome back. Here's your day at a glance.</p>
+                </div>
+
+                <div class="clock-widget">
+
+                    <div class="clock-circle" aria-hidden="true">
+                        <div class="clock-face">
+
+                            <span class="clock-tick" style="--i:0"></span>
+                            <span class="clock-tick" style="--i:1"></span>
+                            <span class="clock-tick" style="--i:2"></span>
+                            <span class="clock-tick" style="--i:3"></span>
+                            <span class="clock-tick" style="--i:4"></span>
+                            <span class="clock-tick" style="--i:5"></span>
+                            <span class="clock-tick" style="--i:6"></span>
+                            <span class="clock-tick" style="--i:7"></span>
+                            <span class="clock-tick" style="--i:8"></span>
+                            <span class="clock-tick" style="--i:9"></span>
+                            <span class="clock-tick" style="--i:10"></span>
+                            <span class="clock-tick" style="--i:11"></span>
+
+                            <div class="clock-hand hour-hand" id="hour-hand"></div>
+                            <div class="clock-hand minute-hand" id="minute-hand"></div>
+                            <div class="clock-hand second-hand" id="second-hand"></div>
+                            <div class="clock-center"></div>
+
+                        </div>
+                    </div>
+
+                    <div class="clock-text">
+                        <p class="clock-time" id="clock-time">--:--</p>
+                        <p class="clock-date" id="clock-date">—</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card total">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-label">Total tasks</p>
+                        <p class="stat-value">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card completed">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-label">Completed</p>
+                        <p class="stat-value">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card pending">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-label">Pending</p>
+                        <p class="stat-value">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-card high-priority">
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-angles-up"></i>
+                    </div>
+                    <div class="stat-info">
+                        <p class="stat-label">High priority</p>
+                        <p class="stat-value">0</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="tasks-panel">
+
+                <div class="tasks-toolbar">
+
+                    <button type="button" class="btn-primary" aria-label="Add task">
+                        <i class="fa-solid fa-plus"></i>
+                        <span class="btn-label">Add Task</span>
+                    </button>
+
+                    <div class="toolbar-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search tasks..." aria-label="Search tasks">
+                    </div>
+
+                    <div class="toolbar-select">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <select id="category-select" aria-label="Filter by category">
+                            <option value="">All Categories</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Health">Health</option>
+                        </select>
+                    </div>
+
+                    <div class="toolbar-select">
+                        <i class="fa-solid fa-signal"></i>
+                        <select id="priority-select" aria-label="Filter by priority">
+                            <option value="">All Priority</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+
+                    <div class="pending-badge">
+                        <span class="badge-number">0</span>
+                        <span>pending</span>
+                    </div>
+
+                </div>
+
+                <hr class="panel-divider">
+
+                <div class="task-list"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main">
+        <a href="index.html" class="active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="profile.html">
+            <i class="fa-regular fa-user"></i>
+            <span>Profile</span>
+        </a>
+        <a href="settings.html">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+        </a>
+        <a href="help.html">
+            <i class="fa-regular fa-circle-question"></i>
+            <span>Help</span>
+        </a>
+    </nav>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/logout.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>

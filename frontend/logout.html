@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2f8f83">
+  <title>Logged out — TaskFlow</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="auth-body">
+  <main class="auth-page">
+    <div class="auth-card">
+
+      <div class="auth-card-head">
+        <a href="index.html" class="auth-logo" aria-label="TaskFlow home">
+          <span class="logo-icon"><i class="fa-brands fa-earlybirds"></i></span>
+          <span class="logo-text">
+            <span class="logo-task">Task</span><span class="logo-flow">Flow</span>
+          </span>
+        </a>
+
+        <div
+            id="logout-success"
+            class="auth-message auth-message-success"
+            role="status"
+            hidden
+        >
+            <i class="fa-solid fa-circle-check"></i>
+            You have been logged out successfully.
+        </div>
+
+      <h1 class="auth-title">See you soon</h1>
+      <p class="auth-subtitle" style="text-align: left;">Your session has ended. Sign in again to continue managing your tasks.</p>
+
+      <div class="auth-form"
+            style= "width: 100%">
+        <a href="login.html" class="btn-auth btn-auth-primary">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          Sign in again
+        </a>
+        <a href="index.html" class="btn-auth btn-auth-secondary">
+          <i class="fa-solid fa-house"></i>
+          Back to dashboard
+        </a>
+      </div>
+
+      <p class="auth-footer">
+        Need a new account?
+        <a href="register.html" class="auth-link">Register</a>
+      </p>
+    </div>
+  </main>
+
+    <script src="js/config.js"></script>
+      <script src="js/auth.js"></script>
+      <script src="js/theme.js"></script>
+      <script src="js/logout.js"></script>
+      <script src="js/script.js"></script>
+</body>
+</html>

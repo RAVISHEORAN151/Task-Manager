@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2f8f83">
+  <title>Profile — TaskFlow</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="page-inner">
+  <header class="topbar">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">
+        <i class="fa-brands fa-earlybirds"></i>
+      </span>
+      <span class="logo-text">
+        <span class="logo-task">Task</span>
+        <span class="logo-flow">Flow</span>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+      <a href="profile.html" class="active"><i class="fa-regular fa-user"></i> Profile</a>
+      <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+      <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help</a>
+      <a href="logout.html"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="profile-layout">
+    <div class="profile-side">
+    <section class="profile-hero">
+      <img id="profile-avatar" src="https://thumbs.dreamstime.com/b/cctv-vector-illustration-man-sitting-deck-chair-under-palm-tree-coconut-beach-holding-laptop-his-hands-190275211.jpg" alt="Your avatar">
+      <div>
+        <h1 id="hero-name">Ravi</h1>
+        <p id="hero-role">Workspace</p>
+        <div class="avatar-actions">
+          <button type="button" class="btn-sm" id="change-photo"><i class="fa-solid fa-camera"></i> Change photo</button>
+          <button type="button" class="btn-sm" id="remove-photo">Remove</button>
+          <input type="file" id="avatar-file" accept="image/*" hidden>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <div class="profile-main">
+    <section class="card">
+      <h2><i class="fa-regular fa-id-card"></i> Personal details</h2>
+      <p class="card-desc">This is how you appear in TaskFlow.</p>
+      <form class="form" id="profile-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <div class="input-wrap"><i class="fa-regular fa-user input-icon"></i><input type="text" id="name" value="Ravi" required></div>
+          </div>
+          <div class="form-group">
+            <label for="role">Role or workspace</label>
+            <div class="input-wrap"><i class="fa-solid fa-briefcase input-icon"></i><input type="text" id="role" value="Workspace"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <div class="input-wrap"><i class="fa-regular fa-envelope input-icon"></i><input type="email" id="email" value="ravi@example.com" required></div>
+        </div>
+        <div class="form-group">
+          <label for="bio">About you</label>
+          <textarea id="bio" placeholder="A short line about you…"></textarea>
+        </div>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <button type="submit" class="btn btn-primary-solid"><i class="fa-solid fa-floppy-disk"></i> Save changes</button>
+        </div>
+      </form>
+    </section>
+    </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <a href="index.html"><i class="fa-solid fa-house"></i><span>Home</span></a>
+    <a href="profile.html" class="active"><i class="fa-regular fa-user"></i><span>Profile</span></a>
+    <a href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+    <a href="help.html"><i class="fa-regular fa-circle-question"></i><span>Help</span></a>
+  </nav>
+
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/logout.js"></script>
+    <script src="js/profile.js"></script>
+
+  
+</body>
+</html>

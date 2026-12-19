@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2f8f83">
+
+  <title>Register — TaskFlow</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="auth-body">
+
+  <main class="auth-page auth-centered">
+
+    <div class="auth-card">
+
+      <div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <a href="index.html" class="auth-logo">
+        <span class="logo-icon">
+          <i class="fa-brands fa-earlybirds"></i>
+        </span>
+
+        <span class="logo-text">
+          <span class="logo-task">Task</span>
+          <span class="logo-flow">Flow</span>
+        </span>
+      </a>
+
+      <h1 class="auth-title">Create your account</h1>
+      <p class="auth-subtitle">It takes less than a minute.</p>
+      </div>
+
+      <form class="form" id="register-form">
+
+        <div class="form-group">
+          <label for="name">Full name</label>
+
+          <div class="input-wrap">
+            <i class="fa-regular fa-user input-icon"></i>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Ravi Kumar"
+              required
+              autocomplete="name"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+
+          <div class="input-wrap">
+            <i class="fa-regular fa-envelope input-icon"></i>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              required
+              autocomplete="email"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock input-icon"></i>
+
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="has-toggle"
+              placeholder="At least 8 characters"
+              required
+              minlength="8"
+              autocomplete="new-password"
+            >
+
+            <button
+              type="button"
+              class="toggle-password"
+              aria-label="Show password"
+              data-target="password"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+
+          <div class="strength" id="strength" data-level="0">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <p class="strength-text" id="strength-text"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm">Confirm password</label>
+
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock input-icon"></i>
+
+            <input
+              type="password"
+              id="confirm"
+              name="confirm"
+              class="has-toggle"
+              placeholder="Repeat your password"
+              required
+              minlength="8"
+              autocomplete="new-password"
+            >
+
+            <button
+              type="button"
+              class="toggle-password"
+              aria-label="Show password"
+              data-target="confirm"
+            >
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <label class="form-check">
+          <input type="checkbox" name="terms" id="terms" required>
+          I agree to the Terms of Service
+        </label>
+
+        <button type="submit" class="btn btn-primary-solid btn-block">
+          <i class="fa-solid fa-user-plus"></i>
+          Create account
+        </button>
+
+      </form>
+
+      <div class="auth-divider">
+        <span>or</span>
+      </div>
+
+      <p class="auth-footer">
+        Already have an account?
+        <a href="login.html" class="auth-link">Sign in</a>
+      </p>
+
+    </div>
+
+  </main>
+
+     <script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/register.js"></script>
+
+</body>
+</html>
